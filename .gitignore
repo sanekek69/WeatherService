@@ -1,0 +1,12 @@
+# Настройки CLion (аналог .vs из задания)
+.idea/
+*.iml
+
+# Папки сборки (аналог Debug из задания)
+cmake-build-debug/
+cmake-build-release/
+CMakeCache.txt
+CMakeFiles/
+
+# Системные файлы macOS
+.DS_Store
