@@ -1,0 +1,8 @@
+//
+// Created by Александра Елсакова on 17.05.2026.
+//
+
+#ifndef WEATHERSERVICE_WEATHERSERVICE_H
+#define WEATHERSERVICE_WEATHERSERVICE_H
+
+#endif //WEATHERSERVICE_WEATHERSERVICE_H
