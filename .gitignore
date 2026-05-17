@@ -10,3 +10,5 @@ CMakeFiles/
 
 # Системные файлы macOS
 .DS_Store
+
+Debug/
