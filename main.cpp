@@ -1,17 +1,30 @@
 #include <iostream>
 #include "JsonService.h"
+#include "XmlService.h"
 
 int main() {
+    std::cout << "--- JSON Data ---\n";
     JsonService js;
     try {
-        Weather w = js.getWeather("weather.json");
-        std::cout << "City: " << w.city << "\n";
-        std::cout << "Temp: " << w.temperature << "\n";
-        std::cout << "Weather: " << w.weather_desc << "\n";
-        std::cout << "Wind: " << w.windSpeed << " m/s\n";
-        std::cout << "Clouds: " << w.clouds << "%\n";
-    } catch (const std::exception &e) {
-        std::cerr << "Error: " << e.what() << std::endl;
+        Weather wJson = js.getWeather("weather.json");
+        std::cout << "City: " << wJson.city << "\n";
+        std::cout << "Temp: " << wJson.temperature << "\n";
+        std::cout << "Wind: " << wJson.windSpeed << "\n\n";
+    } catch (const std::exception& e) {
+        std::cerr << "JSON Error: " << e.what() << "\n";
     }
+
+
+    std::cout << "--- XML Data ---\n";
+    XmlService xs;
+    try {
+        Weather wXml = xs.getWeather("weather.xml");
+        std::cout << "City: " << wXml.city << "\n";
+        std::cout << "Temp: " << wXml.temperature << "\n";
+        std::cout << "Wind: " << wXml.windSpeed << "\n";
+    } catch (const std::exception& e) {
+        std::cerr << "XML Error: " << e.what() << "\n";
+    }
+
     return 0;
 }

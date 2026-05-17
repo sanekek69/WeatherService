@@ -5,26 +5,29 @@ set(CMAKE_CXX_STANDARD 20)
 
 include(FetchContent)
 
-# Библиотека для JSON (nlohmann/json)
+# 1. Библиотека JSON
 FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz)
 FetchContent_MakeAvailable(json)
 
-# Библиотека для XML (pugixml)
+# 2. Библиотека XML
 FetchContent_Declare(pugixml GIT_REPOSITORY https://github.com/zeux/pugixml.git GIT_TAG v1.14)
 FetchContent_MakeAvailable(pugixml)
 
-# Копируем файлы погоды в папку сборки, чтобы программа их нашла
+# Копируем файлы
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/weather.json ${CMAKE_CURRENT_BINARY_DIR}/weather.json COPYONLY)
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/weather.xml ${CMAKE_CURRENT_BINARY_DIR}/weather.xml COPYONLY)
 
-
+# 3. Список ВСЕХ файлов
 add_executable(WeatherService
         main.cpp
-        Weather.h
         Weather.cpp
+        Weather.h
         Service.h
         JsonService.cpp
-        JsonService.h)
+        JsonService.h
+        XmlService.cpp
+        XmlService.h
+)
 
-# Подключаем библиотеки
+# 4. Подключаем ОБЕ библиотеки
 target_link_libraries(WeatherService PRIVATE nlohmann_json::nlohmann_json pugixml)
